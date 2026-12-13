@@ -1,0 +1,75 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, serif;
+  background: #0b1d3a;
+  color: #222;
+  min-height: 100vh;
+  padding: 50px 16px;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    radial-gradient(#fff 3px, transparent 4px),
+    radial-gradient(#fff 2px, transparent 3px),
+    radial-gradient(#fff 1px, transparent 2px);
+  background-size: 200px 200px, 130px 130px, 80px 80px;
+  opacity: 0.7;
+  animation: snow 8s linear infinite;
+}
+@keyframes snow {
+  from { background-position: 0 0, 40px 0, 20px 0; }
+  to { background-position: 0 600px, 40px 390px, 20px 240px; }
+}
+main {
+  position: relative;
+  max-width: 370px;
+  margin: 0 auto;
+  background: #fffaf0;
+  padding: 26px;
+  border: 8px solid #b3121f;
+  border-radius: 18px;
+  box-shadow: 0 0 0 6px #14532d;
+}
+main::before {
+  content: '🔴🟢🟡🔵🔴🟢🟡🔵🔴';
+  display: block;
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 12px;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { filter: brightness(1.7); } }
+main::after {
+  content: '🎅 🎄 🎁 ⛄ 🦌';
+  display: block;
+  text-align: center;
+  font-size: 30px;
+  margin-top: 20px;
+}
+h1 { color: #b3121f; font-size: 28px; text-align: center; margin-bottom: 20px; }
+h1::after { content: ' ❄'; color: #1d6fb8; }
+label { display: block; margin-bottom: 4px; color: #14532d; font-weight: bold; }
+input { width: 100%; padding: 9px; border: 2px solid #14532d; border-radius: 8px; font-size: 16px; }
+input.invalid { border-color: #b3121f; background: #fde8e8; }
+.error { color: #b3121f; font-size: 14px; min-height: 18px; margin: 4px 0 10px; }
+button {
+  width: 100%;
+  background: repeating-linear-gradient(45deg, #b3121f 0 14px, #8f0e18 14px 28px);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 13px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #14532d; }
+.result { margin-top: 20px; padding: 14px; border: 2px dashed; border-radius: 8px; text-align: center; }
+.underweight { background: #e6eefc; border-color: #1d4ed8; }
+.normal { background: #e7f4e8; border-color: #14532d; }
+.overweight { background: #fff6cc; border-color: #c9a100; }
+.obese { background: #fde8e8; border-color: #b3121f; }
