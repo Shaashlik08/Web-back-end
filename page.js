@@ -22,7 +22,7 @@ function renderPage({ result, errors = {} } = {}) {
       <p class="error" id="weight-error">${errors.weight || ''}</p>
 
       <label for="height">Height, m (for example 1.70)</label>
-      <input type="number" id="height" name="height" step="any" class="${errors.height ? 'invalid' : ''}">
+      <input type="number" id="height" name="height" step="0.01" class="${errors.height ? 'invalid' : ''}">
       <p class="error" id="height-error">${errors.height || ''}</p>
 
       <button type="submit">Calculate</button>
